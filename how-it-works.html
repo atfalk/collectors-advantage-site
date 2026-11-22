@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How it works · Collector Advantage</title>
+  <meta name="description" content="Follow one collector from the first alert to the buy: how Collector Advantage hunts, checks, matches and values comics.">
+  <link rel="canonical" href="https://collectoradvantage.com/how-it-works.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Collector Advantage">
+  <meta property="og:title" content="How it works · Collector Advantage">
+  <meta property="og:description" content="Follow one collector from the first alert to the buy: how Collector Advantage hunts, checks, matches and values comics.">
+  <meta property="og:url" content="https://collectoradvantage.com/how-it-works.html">
+  <meta property="og:image" content="https://collectoradvantage.com/brand/icons/icon-180.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="brand/icons/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="brand/icons/icon-180.png">
+  <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one collector's story in five chapters, read like a comic. Each chapter is a 6-column panel grid;
+   panels print from grey ink to full colour as you reach them, in reading order. Night first; day via the switch. */
+:root {
+  --bg: #0c0f15; --bg-2: #11151d; --surface: #171c25; --panel: #151a22;
+  --ink: #e9ecf2; --muted: #a2a9b6; --line: #262d39;
+  --cobalt: #8fa8ec; --cobalt-fill: #304f9d; --on-cobalt: #ffffff;
+  --stamp: #ff6a4f; --gold: #e7c56a; --gold-paper: #3a3020; --ok: #6fd3a5; --warn: #e8b85a;
+  --dot: rgb(233 236 242 / 10%); --glass: rgb(255 255 255 / 7%); --glass-edge: rgb(255 255 255 / 26%);
+  --holo-blend: screen; --shadow: rgb(0 0 0 / 55%);
+  --grail-paper: #3a3020; --badge-gold: #f3cf75; --badge-ink: #17202e;
+  --print-shadow: #1f3266; /* the headline's offset print shadow: darker than the letters, a step off the background */
+  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f5f2ea; --bg-2: #efeadf; --surface: #ffffff; --panel: #fffdf8; --ink: #17202e; --muted: #5b6372; --line: #e2ddd2;
+    --cobalt: #304f9d; --cobalt-fill: #304f9d; --on-cobalt: #ffffff; --stamp: #c8361f; --gold: #896315; --gold-paper: #f6e7bf;
+    --ok: #12704a; --warn: #8a5a00; --dot: rgb(23 32 46 / 11%); --glass: rgb(255 255 255 / 55%); --glass-edge: rgb(23 32 46 / 22%);
+    --holo-blend: multiply; --shadow: rgb(23 32 46 / 16%); --grail-paper: #f6eddb; --print-shadow: #c9d2ee; color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f5f2ea; --bg-2: #efeadf; --surface: #ffffff; --panel: #fffdf8; --ink: #17202e; --muted: #5b6372; --line: #e2ddd2;
+  --cobalt: #304f9d; --cobalt-fill: #304f9d; --on-cobalt: #ffffff; --stamp: #c8361f; --gold: #896315; --gold-paper: #f6e7bf;
+  --ok: #12704a; --warn: #8a5a00; --dot: rgb(23 32 46 / 11%); --glass: rgb(255 255 255 / 55%); --glass-edge: rgb(23 32 46 / 22%);
+  --holo-blend: multiply; --shadow: rgb(23 32 46 / 16%); --grail-paper: #f6eddb; --print-shadow: #c9d2ee; color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font-body); background-image: radial-gradient(var(--dot) 1px, transparent 1.3px); background-size: 7px 7px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { margin: 0; text-wrap: balance; } p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+img { display: block; max-width: 100%; }
+.cov { width: 100%; height: auto; aspect-ratio: 320 / 491; object-fit: cover; background: var(--bg-2); }
+
+/* reader bar: the page turner */
+.reader { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 3px solid var(--ink); }
+.reader .wrap { display: flex; align-items: center; gap: 10px 18px; padding-block: 10px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 600 15px/1 var(--font-body); white-space: nowrap; }
+.brand svg { width: 34px; height: auto; }
+.rlinks { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+.rlinks .on { color: var(--ink); font-weight: 600; box-shadow: inset 0 -3px 0 var(--stamp); }
+.turner { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.turner button { width: 32px; height: 32px; flex: none; border: 2px solid var(--ink); background: var(--panel); font: 600 16px/1 var(--font-body); cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
+.turner button:disabled { opacity: .35; cursor: default; }
+.chip { font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.chip b { color: var(--ink); font-weight: 500; }
+.dots { display: flex; gap: 4px; }
+.dots i { width: 14px; height: 6px; border: 2px solid var(--ink); }
+.dots i.on { background: var(--stamp); }
+.theme { border: 2px solid var(--ink); background: var(--panel); padding: 6px 12px; font: 600 13px/1 var(--font-body); cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
+
+/* chapters */
+.chap { padding-block: 30px 18px; scroll-margin-top: 66px; }
+.chead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 14px; }
+.cnum { font: 400 15px/1 var(--font-display); letter-spacing: .06em; background: var(--stamp); color: var(--bg); padding: 6px 10px 5px; }
+.chead h2 { position: relative; font: 400 clamp(34px, 5vw, 58px)/.95 var(--font-display); text-transform: uppercase; letter-spacing: .01em; }
+.chead h2::after { content: ""; position: absolute; inset: -2px -6px; background: var(--stamp); transform: scaleX(0); }
+.js .chap.seen .chead h2::after { animation: wipe .9s cubic-bezier(.7,0,.2,1); }
+@keyframes wipe { 0% { transform: scaleX(0); transform-origin: left; } 50% { transform: scaleX(1); transform-origin: left; } 51% { transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+.chead p { flex-basis: 100%; color: var(--muted); font-size: 15px; max-width: 44em; }
+.grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s6 { grid-column: span 6; } .r2 { grid-row: span 2; }
+
+.panel { position: relative; border: 3px solid var(--ink); background: var(--panel); overflow: hidden; padding: 42px 16px 16px; min-width: 0; }
+/* reading: a panel prints from grey ink to colour when you reach it (always readable before that) */
+.frame { transition: filter .7s, opacity .7s, transform .7s cubic-bezier(.2,.8,.2,1); }
+.js .frame:not(.in) { filter: grayscale(1) contrast(.85); opacity: .5; transform: translateY(14px); }
+.cut { filter: drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink)); min-width: 0; }
+.js .cut.frame:not(.in) { filter: grayscale(1) drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink)); }
+.cut > .panel { border: 0; height: 100%; }
+.cut.down > .panel { clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); padding-bottom: 44px; }
+.cut.up > .panel { clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%); padding-top: 64px; }
+.cut.up .cap { top: 22px; }
+.cap { position: absolute; top: -3px; left: -3px; z-index: 3; background: var(--gold-paper); border: 3px solid var(--ink); padding: 5px 10px; font: 600 11.5px/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; max-width: 88%; }
+.cut .cap { top: 0; left: 0; }
+.narr { background: var(--gold-paper); border: 3px solid var(--ink); padding: 8px 12px; font: 600 15px/1.35 var(--font-body); max-width: 30em; }
+.balloon { position: relative; background: var(--surface); border: 3px solid var(--ink); border-radius: 22px; padding: 12px 16px; font-size: 15.5px; line-height: 1.45; }
+.balloon.tail-l::after { content: ""; position: absolute; left: 28px; bottom: -16px; width: 22px; height: 16px; background: var(--ink); clip-path: polygon(0 0, 100% 0, 20% 100%); }
+.sfx { font: 400 clamp(30px, 4vw, 46px)/1 var(--font-display); letter-spacing: .03em; color: var(--gold); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--ink); display: inline-block; transform: rotate(-8deg); }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; font: 600 14px/1 var(--font-body); white-space: nowrap; border: 3px solid var(--ink); border-radius: 4px; box-shadow: 4px 4px 0 var(--ink); cursor: pointer; background: var(--panel); color: var(--ink); }
+.btn-p { background: var(--cobalt-fill); color: var(--on-cobalt); }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.illus { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; font: 600 12px/1 var(--font-body); border: 1.5px solid currentColor; white-space: nowrap; }
+.pill.good { color: var(--ok); } .pill.fair { color: var(--cobalt); } .pill.high { color: var(--warn); } .pill.bad { color: var(--stamp); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.r { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 13.5px; }
+.r b { color: var(--ink); font: 500 13px var(--font-mono); font-variant-numeric: tabular-nums; }
+.stamp { display: inline-grid; gap: 2px; padding: 6px 14px; border: 5px solid var(--stamp); color: var(--stamp); transform: rotate(-7deg); background: color-mix(in srgb, var(--panel) 80%, transparent); }
+.stamp b { font: 400 44px/1 var(--font-display); text-transform: uppercase; letter-spacing: .02em; }
+.stamp small { font: 600 11px var(--font-mono); color: var(--ink); }
+@keyframes slam { 0% { transform: rotate(-22deg) scale(2.6); opacity: 0; } 60% { opacity: 1; } 100% { transform: rotate(-7deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes drop { 0% { transform: translateY(-160%) rotate(-14deg); opacity: 0; } 70% { opacity: 1; } 100% { transform: none; } }
+@keyframes buzz { 0%, 100% { transform: none; } 20% { transform: translate(-4px, 1px) rotate(-1deg); } 40% { transform: translate(4px, -1px) rotate(1deg); } 60% { transform: translate(-3px, 0); } 80% { transform: translate(3px, 1px); } }
+@keyframes pop { from { transform: scale(0) rotate(-20deg); } to { transform: rotate(-8deg); } }
+.play .rise { animation: rise .45s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 130ms + 250ms); }
+
+/* ---- chapter 1: the hunt ---- */
+.splash { min-height: 600px; padding: 28px; display: grid; align-content: end; }
+.splash canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.speed { position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 76% 40%, color-mix(in srgb, var(--cobalt) 22%, transparent) 0 1.4deg, transparent 1.4deg 7deg); -webkit-mask-image: radial-gradient(circle at 76% 40%, transparent 12%, #000 40%); mask-image: radial-gradient(circle at 76% 40%, transparent 12%, #000 40%); }
+.grail { position: absolute; z-index: 2; right: 5%; top: 52px; width: min(33%, 270px); margin: 0; transform: rotate(6deg); border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); transition: transform .4s; }
+.grail:hover { transform: rotate(2deg) scale(1.02); }
+.grail .cov { aspect-ratio: auto; object-fit: contain; } /* the hero shows the whole cover, at its own proportions */
+.grail .tag { position: absolute; right: -16px; bottom: -20px; transform: rotate(-6deg); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); } /* on the cover's outer corner, away from the headline */
+.splash .inner { position: relative; z-index: 3; display: grid; gap: 18px; max-width: 57%; }
+.splash .narr { justify-self: start; }
+.h1 { font: 400 clamp(52px, 7.2vw, 108px)/.96 var(--font-display); text-transform: uppercase; letter-spacing: .012em; text-shadow: .03em .03em 0 var(--print-shadow); }
+.h1 em { font-style: normal; color: var(--stamp); }
+/* a quiet patch behind the headline: the dots and speed lines fade out under the text column */
+.calm { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--panel) 0 34%, color-mix(in srgb, var(--panel) 75%, transparent) 50%, transparent 68%); }
+.lede { background: var(--surface); border: 3px solid var(--ink); padding: 12px 16px; font-size: 16px; max-width: 34em; }
+/* tier badges: same look as the app's TierBadge (KEY ISSUE on ink, GRAIL on gold) */
+.tb { display: inline-flex; align-items: center; gap: 5px; border-radius: 4px; padding: 3px 7px; font: 400 .85rem/1.22 var(--font-display); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; vertical-align: 1px; }
+.tb svg { width: 14px; height: 14px; flex: none; }
+.tb.tb-key { background: var(--ink); color: var(--bg); --ko: var(--ink); }
+.tb.tb-grail { background: var(--badge-gold); color: var(--badge-ink); --ko: var(--badge-gold); }
+.tb.lg { font-size: 1.65rem; padding: 6px 12px; gap: 8px; } .tb.lg svg { width: 24px; height: 24px; }
+.want { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1.5px solid var(--line); font-size: 13.5px; }
+.want img { border: 1.5px solid var(--ink); }
+.want b { font-weight: 600; display: grid; justify-items: start; gap: 4px; line-height: 1.25; margin-bottom: 3px; }
+.finds { font: 500 12px var(--font-mono); color: var(--muted); white-space: nowrap; text-align: right; }
+.finds.new { color: var(--stamp); font-weight: 500; } .finds.new::before { content: "● "; }
+.want small { font: 500 11.5px var(--font-mono); color: var(--muted); }
+/* the two jobs My Hunt does: find books you don't own, upgrade ones you do */
+.htype { display: block; font: 600 10.5px/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.htype.missing { color: var(--cobalt); } .htype.upgrade { color: var(--ok); }
+.lede .two { display: block; font: 400 22px/1.15 var(--font-display); letter-spacing: .02em; text-transform: uppercase; margin-bottom: 6px; }
+.want.grail-row { background: var(--grail-paper); margin-inline: -16px; padding-inline: 16px; }
+.alert { display: grid; gap: 12px; align-content: center; }
+.notif { border: 3px solid var(--ink); border-radius: 14px; background: var(--surface); padding: 10px 12px; display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: center; box-shadow: 5px 5px 0 var(--ink); }
+.notif img { border: 1.5px solid var(--ink); }
+.notif .k { font: 600 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--stamp); }
+.notif .t { font: 600 14px/1.3 var(--font-body); }
+.notif .p { font: 500 12px var(--font-mono); color: var(--muted); }
+.play .notif { animation: buzz .5s .5s 2; }
+.alert .sfx { position: absolute; right: 12px; top: 8px; }
+.play .alert .sfx { animation: pop .4s .3s cubic-bezier(.3,1.7,.4,1) both; }
+
+/* ---- chapter 2: the check ---- */
+.browser { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.bbar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 2px solid var(--ink); font: 500 12px var(--font-mono); color: var(--muted); }
+.bbar i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); }
+.bbody { display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
+.listing { padding: 18px; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; align-content: start; }
+.mslab { border: 2px solid var(--muted); border-radius: 8px; padding: 6px; background: var(--bg-2); display: grid; gap: 6px; align-self: start; align-content: start; }
+.mslab span { font: 600 10px var(--font-mono); text-align: center; background: var(--surface); border: 1px solid var(--line); padding: 3px; }
+.listing .t { font: 600 18px/1.3 var(--font-body); }
+.listing .pr { font: 400 40px/1 var(--font-display); margin: 10px 0 4px; }
+.listing .m { font: 500 12px var(--font-mono); color: var(--muted); display: grid; gap: 4px; }
+.ghostl { display: grid; gap: 8px; margin-top: 16px; }
+.ghostl i { height: 9px; border-radius: 4px; background: var(--line); display: block; }
+.side { border-left: 2px solid var(--ink); padding: 14px; display: grid; gap: 10px; align-content: start; background: var(--bg-2); }
+.side .h { display: flex; align-items: center; gap: 8px; font: 600 13px var(--font-body); }
+.side .h svg { width: 20px; }
+.side .bk { font: 600 15px/1.3 var(--font-body); }
+.side .bk small { display: block; font: 500 11.5px var(--font-mono); color: var(--muted); margin-top: 2px; }
+.side .est { display: flex; align-items: baseline; justify-content: space-between; border-block: 1.5px solid var(--line); padding-block: 8px; }
+.side .est span { font-size: 13px; color: var(--muted); }
+.side .est b { font: 400 32px/1 var(--font-display); }
+.side .acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.side .acts span { border: 1.5px solid var(--ink); border-radius: 6px; padding: 5px 8px; font: 600 12px var(--font-body); }
+.q { margin: 0 0 22px; max-width: 360px; }
+.lens-wrap { display: grid; place-items: center; min-height: 270px; }
+.lens { width: min(250px, 100%); aspect-ratio: 1; border-radius: 50%; border: 4px solid var(--ink); background: var(--surface); display: grid; place-items: center; padding: 28px 24px; position: relative; box-shadow: 6px 6px 0 var(--ink); }
+.lens::after { content: ""; position: absolute; right: -18px; bottom: -6px; width: 46px; height: 12px; background: var(--ink); border-radius: 6px; transform: rotate(45deg); }
+.sales { width: 100%; border-collapse: collapse; font: 500 11.5px var(--font-mono); font-variant-numeric: tabular-nums; }
+.sales td { padding: 4px 2px; border-bottom: 1.5px solid var(--line); }
+.sales td:last-child { text-align: right; color: var(--ok); }
+.sales caption { font: 600 12px var(--font-body); margin-bottom: 6px; }
+.fit { display: grid; gap: 10px; align-content: center; }
+.fit .row { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.fit .row b { font: 400 22px/1 var(--font-display); width: 28px; text-align: center; flex: none; }
+.fit .row .y { color: var(--ok); } .fit .row .n { color: var(--muted); }
+
+/* ---- chapter 3: the match ---- */
+.matchp { padding: 0; min-height: 480px; }
+.matchp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.matchp .narr { position: absolute; z-index: 3; left: 14px; bottom: 14px; max-width: 300px; }
+.estbadge { position: absolute; right: 14px; bottom: 14px; z-index: 3; border: 3px solid var(--ink); background: var(--surface); padding: 10px 14px; display: grid; gap: 2px; text-align: right; }
+.estbadge span { font: 500 11px var(--font-mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.estbadge b { font: 400 32px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.rej { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rej .panel { padding: 10px; display: grid; gap: 8px; align-content: start; }
+.rej .thumb { position: relative; width: 72%; margin: 0 auto; }
+.rej .thumb img { border: 2px solid var(--ink); filter: saturate(.55); }
+.rej .thumb .st { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-14deg); border: 3px solid var(--stamp); color: var(--stamp); background: color-mix(in srgb, var(--panel) 88%, transparent); font: 400 17px/1 var(--font-display); padding: 3px 6px; white-space: nowrap; text-transform: uppercase; }
+.rej p { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+
+/* ---- chapter 4: the buy ---- */
+.verdictp { display: grid; place-items: center; text-align: center; min-height: 340px; padding-bottom: 70px; }
+.burst { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--gold-paper); animation: spin 40s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.verdictp .stamp { position: relative; z-index: 2; }
+.play .verdictp .stamp { animation: slam .5s .2s cubic-bezier(.3,1.6,.4,1) both; }
+.verdictp .sfx { position: absolute; z-index: 3; right: 14px; bottom: 16px; }
+.shelfp { display: grid; gap: 14px; align-content: start; }
+.shelf { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; align-items: end; padding-bottom: 8px; border-bottom: 7px solid var(--ink); }
+.shelf img { box-shadow: 3px 3px 0 var(--ink); }
+.shelf .cov { aspect-ratio: auto; } /* each book at its own proportions, standing on the shelf edge */
+.shelf .new { position: relative; }
+/* NEW: gold (not red, so it doesn't sink into red covers), heavier, inked like the other stamps; the new book gets a matching outline */
+.shelf .new::after { content: "NEW"; position: absolute; z-index: 2; top: -15px; right: -13px; background: var(--badge-gold); color: var(--badge-ink); font: 400 15px/1 var(--font-display); letter-spacing: .06em; padding: 4px 7px 3px; border: 2.5px solid var(--badge-ink); box-shadow: 3px 3px 0 var(--ink); transform: rotate(12deg); }
+.shelf .new img { outline: 3px solid var(--badge-gold); outline-offset: 2px; }
+.play .shelf .new { animation: drop .8s .3s cubic-bezier(.3,1.4,.5,1) both; }
+.totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.totals div { border: 2px solid var(--ink); padding: 8px 10px; display: grid; gap: 2px; background: var(--surface); }
+.totals span { font: 500 10.5px var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.totals b { font: 400 22px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.totals .up { color: var(--ok); }
+.basis { display: grid; gap: 8px; align-content: start; }
+.basis .r { border-bottom: 1.5px dashed var(--line); padding-bottom: 6px; }
+.basis .tot span { color: var(--ink); font-weight: 600; }
+.basis .tot b { font: 400 26px/1 var(--font-display); }
+.imp-lede { font-size: 14px; color: var(--muted); margin-bottom: 12px; max-width: 40em; }
+.imp { display: grid; grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr); gap: 12px; align-items: center; }
+.file { border: 2px solid var(--ink); background: var(--surface); min-width: 0; overflow-x: auto; }
+.ftab { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-bottom: 2px solid var(--ink); background: var(--bg-2); font: 600 12px var(--font-mono); }
+.ftab svg { width: 15px; height: 15px; color: var(--ok); flex: none; }
+.imp table { border-collapse: collapse; font: 500 11.5px var(--font-mono); width: 100%; }
+.imp th { text-align: left; font-weight: 600; color: var(--muted); background: var(--bg-2); }
+.imp th, .imp td { border: 1px solid var(--line); padding: 4px 6px; white-space: nowrap; }
+.dest { display: grid; gap: 6px; }
+.dk { font: 600 11px var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.upl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+.upl .btn { box-shadow: 3px 3px 0 var(--ink); padding: 8px 12px; font-size: 13px; }
+.imp .arrow { font: 400 30px/1 var(--font-display); color: var(--stamp); }
+.imp .got { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.imp .got img { border: 1.5px solid var(--ink); }
+.play .imp .got img { animation: rise .5s .2s both; }
+.play .imp .got img:nth-child(2) { animation-delay: .45s; } .play .imp .got img:nth-child(3) { animation-delay: .7s; }
+
+/* ---- chapter 5: the upgrade ---- */
+.slabp { display: grid; place-items: center; min-height: 470px; background: radial-gradient(300px 260px at 50% 50%, color-mix(in srgb, var(--cobalt-fill) 30%, transparent), transparent 70%), var(--panel); }
+.scene { width: 220px; height: 350px; perspective: 1000px; position: relative; }
+.slab { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, -12deg)); }
+.slab > div { position: absolute; }
+.s-back { inset: 0; border-radius: 14px; background: var(--glass); border: 1px solid var(--glass-edge); transform: translateZ(-8px); box-shadow: 0 30px 60px -24px var(--shadow); }
+.s-label { left: 12px; right: 12px; top: 12px; height: 62px; border-radius: 5px; background: var(--surface); border: 1px solid var(--glass-edge); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 8px 10px; transform: translateZ(6px); }
+.s-label .t { font: 600 12px/1.25 var(--font-body); min-width: 0; }
+.s-label .t small { display: block; font: 500 10px var(--font-mono); color: var(--muted); margin-top: 2px; }
+.s-label .g { text-align: center; border-left: 1px solid var(--line); padding-left: 10px; }
+.s-label .g b { display: block; font: 400 28px/1 var(--font-display); transition: transform .3s; }
+.s-label .g b.flash { transform: scale(1.25); color: var(--cobalt); }
+.s-label .g small { font: 600 9.5px var(--font-mono); letter-spacing: .08em; color: var(--muted); }
+.s-well { left: 18px; right: 18px; top: 84px; bottom: 18px; border-radius: 4px; background: var(--bg-2); padding: 6px; transform: translateZ(2px); display: grid; place-items: center; overflow: hidden; }
+.s-well img { height: 100%; width: auto; }
+.s-case { inset: 0; border-radius: 14px; border: 1.5px solid var(--glass-edge); background: linear-gradient(160deg, var(--glass), transparent 50%, var(--glass)); transform: translateZ(12px); }
+.s-holo { inset: 0; border-radius: 14px; transform: translateZ(14px); mix-blend-mode: var(--holo-blend); background: linear-gradient(115deg, transparent 22%, rgb(255 110 200 / 30%) 36%, rgb(110 200 255 / 34%) 46%, rgb(255 236 140 / 30%) 56%, transparent 70%); background-size: 260% 260%; background-position: calc(50% + var(--hx, 0) * 1%) calc(50% + var(--hy, 0) * 1%); }
+.slabp .sfx { position: absolute; right: 14px; top: 46px; color: var(--cobalt); }
+.slabp .under { margin-top: 18px; text-align: center; font: 500 11.5px var(--font-mono); color: var(--muted); }
+.gtable { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.gtable th { text-align: left; font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 8px 8px; border-bottom: 2px solid var(--ink); }
+.gtable td { padding: 0; border-bottom: 1.5px solid var(--line); }
+.gtable button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 70px 100px 80px 1fr; gap: 10px; align-items: center; width: 100%; padding: 9px 8px; cursor: pointer; font: 500 13.5px var(--font-mono); }
+.gtable button:hover { background: var(--bg-2); }
+.gtable button:focus-visible { outline: 2px solid var(--cobalt); outline-offset: -2px; }
+.gtable button[aria-pressed="true"] { background: color-mix(in srgb, var(--cobalt-fill) 18%, transparent); box-shadow: inset 4px 0 0 var(--cobalt); }
+.gtable .g { font: 400 20px/1 var(--font-display); }
+.gtable .n { color: var(--muted); font-size: 12px; }
+.cbar { height: 10px; background: color-mix(in srgb, var(--muted) 30%, transparent); position: relative; }
+.cbar i { position: absolute; inset: 0 auto 0 0; background: var(--muted); }
+.gtable button[aria-pressed="true"] .cbar i { background: var(--cobalt); }
+.gtable .mine .g::after { content: " ●"; color: var(--gold); font-size: 12px; vertical-align: 3px; }
+.gtable .rawrow button { color: var(--muted); }
+.gnote { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+.math { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; padding: 46px 16px 18px; }
+.math .term { display: grid; gap: 2px; text-align: center; }
+.math .term span { font: 500 10.5px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.math .term b { font: 400 30px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.math .op { font: 400 30px/1 var(--font-display); color: var(--stamp); }
+.math .budget b { color: var(--gold); }
+.math .mnote { flex-basis: 100%; text-align: center; font-size: 13.5px; color: var(--muted); }
+/* chapter 5: a hunt find, then the check's "In your collection" upgrade panel, worded as in the app */
+.hf { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; align-items: center; }
+.hf .want { border-bottom: 0; background: var(--grail-paper); padding: 10px 12px; }
+.hf .arrow { font: 400 30px/1 var(--font-display); color: var(--stamp); }
+.upg { display: grid; gap: 9px; }
+.upbanner { border-radius: 10px; padding: 10px 14px; font-weight: 600; font-size: 14.5px; color: var(--cobalt); background: color-mix(in srgb, var(--cobalt-fill) 20%, transparent); }
+.urow { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; font-size: 14px; color: var(--muted); }
+.urow b { color: var(--ink); font: 500 14px var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; }
+.urow b small { display: block; font: 400 11.5px var(--font-body); color: var(--muted); }
+.urow.strong span { color: var(--ink); font-weight: 600; } .urow.strong b { font-weight: 600; font-size: 15px; }
+.urule { border-top: 1.5px solid var(--line); }
+.ufoot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 12.5px; color: var(--muted); }
+.unote { font-size: 12px; color: var(--muted); }
+/* header labels share the row grid so each sits over its column */
+.ghead { display: grid; grid-template-columns: 70px 100px 80px 1fr; gap: 10px; }
+.budgetbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 12px; padding: 8px 10px; border: 2px dashed var(--gold); font-size: 13.5px; color: var(--muted); }
+.budgetbar b { font: 400 24px/1 var(--font-display); color: var(--gold); }
+.budgetbar .over { margin-left: auto; color: var(--warn); font-weight: 600; }
+
+/* ---- finale ---- */
+.finale { min-height: 400px; display: grid; align-content: center; gap: 20px; padding: 48px 28px; background: radial-gradient(color-mix(in srgb, var(--cobalt) 30%, transparent) 1.4px, transparent 1.8px) 0 0 / 10px 10px, var(--panel); }
+.finale .h1 { font-size: clamp(56px, 9vw, 124px); }
+.signup { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+.signup input { flex: 1 1 240px; min-width: 0; border: 3px solid var(--ink); border-radius: 4px; background: var(--surface); padding: 11px 14px; font-size: 15px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.formnote { font-size: 13px; color: var(--muted); min-height: 1.4em; }
+.tbc { position: absolute; right: -3px; bottom: -3px; background: var(--gold-paper); border: 3px solid var(--ink); padding: 8px 14px; font: 400 20px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; }
+.indicia { margin-top: 24px; padding-top: 14px; border-top: 3px solid var(--ink); font: 500 10.5px/1.6 var(--font-mono); color: var(--muted); text-transform: uppercase; max-width: 90ch; }
+.indicia b { color: var(--ink); font-weight: 500; }
+
+.notes { padding-block: 50px 90px; border-top: 1px solid var(--line); margin-top: 40px; display: grid; gap: 18px; }
+.notes h2 { font: 400 clamp(28px, 4vw, 42px)/1 var(--font-display); text-transform: uppercase; }
+.notes ul { margin: 0; padding-left: 20px; color: var(--muted); display: grid; gap: 6px; max-width: 50em; }
+.notes li b { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .s2, .s3, .s4, .s6 { grid-column: auto; } .r2 { grid-row: auto; }
+  .bbody { grid-template-columns: minmax(0, 1fr); }
+  .side { border-left: 0; border-top: 2px solid var(--ink); }
+  .shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .shelf > img:nth-child(2), .shelf > img:nth-child(4), .shelf > img:nth-child(6), .shelf > img:nth-child(7), .shelf > img:nth-child(8) { display: none; }
+  .gtable button, .ghead { grid-template-columns: 52px 1fr 62px 70px; }
+}
+@media (max-width: 640px) {
+  .rlinks, .dots { display: none; }
+  .brand span { display: none; }
+  .splash { min-height: 0; padding: 22px; }
+  .splash .inner { max-width: none; }
+  .calm { background: linear-gradient(180deg, transparent 0 30%, color-mix(in srgb, var(--panel) 80%, transparent) 45%, var(--panel) 60%); }
+  .grail { position: relative; right: auto; top: auto; width: 52%; margin: 8px 6px 22px auto; }
+  .listing { grid-template-columns: 96px minmax(0, 1fr); }
+  .listing .pr { font-size: 32px; }
+  .totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .imp { grid-template-columns: minmax(0, 1fr); }
+  .imp .arrow, .hf .arrow { transform: rotate(90deg); justify-self: center; }
+  .hf { grid-template-columns: minmax(0, 1fr); }
+  .matchp { min-height: 500px; }
+  .matchp .narr { right: 14px; max-width: none; bottom: auto; top: 44px; }
+  .cut.down > .panel, .cut.up > .panel { clip-path: none; padding-top: 42px; padding-bottom: 16px; }
+  .cut.up .cap { top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* chapter 1 drawn like chapters 2–5: a chapter header above, and the splash as a plain comic panel (no halftone, speed lines or fade) */
+.splash { min-height: 0; padding: 46px 20px 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 28px; align-items: center; align-content: center; background: var(--panel); }
+.splash canvas, .splash .speed, .splash .calm { display: none; }
+.splash .inner { grid-column: 1; grid-row: 1; max-width: none; }
+.grail { grid-column: 2; grid-row: 1; position: relative; right: auto; top: auto; width: clamp(170px, 17vw, 230px); margin: 4px 16px 24px 0; }
+.splash .h1 { font-size: clamp(44px, 5.4vw, 80px); }
+@media (max-width: 640px) { .splash { grid-template-columns: minmax(0, 1fr); } .grail { grid-column: auto; grid-row: auto; justify-self: end; width: 52%; } .splash .inner { grid-column: auto; grid-row: auto; } }
+</style>
+
+<div class="reader">
+  <div class="wrap">
+    <a class="brand" href="./" style="color:inherit;text-decoration:none" aria-label="Collector Advantage home"><svg viewBox="0 0 310 230" aria-hidden="true"><use href="#mark"/></svg><span>Collector Advantage</span></a>
+    <nav class="rlinks" aria-label="Site"><a href="./" style="color:inherit;text-decoration:none">Home</a><span class="on">How it works</span><a href="./#extension" style="color:inherit;text-decoration:none">Extension</a></nav>
+    <span class="turner">
+      <button type="button" id="prev" aria-label="Previous chapter">‹</button>
+      <span class="chip" aria-live="polite">Ch. <b id="cn">1</b>/5 · <b id="ct">The hunt</b></span>
+      <span class="dots" id="dots" aria-hidden="true"></span>
+      <button type="button" id="next" aria-label="Next chapter">›</button>
+    </span>
+    <button class="theme" id="theme" type="button">Day</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- CHAPTER 1 -->
+  <section class="chap" id="c1" data-title="The hunt">
+    <div class="chead"><span class="cnum">Chapter 1</span><h2>The hunt</h2><p>My Hunt holds the books Tom wants, at the grade and budget Tom set. When a listing fits, it lands in My Opportunities.</p></div>
+    <div class="grid">
+      <div class="panel splash s4 r2 frame" id="splash">
+        <canvas id="ht" aria-hidden="true"></canvas>
+        <div class="speed" aria-hidden="true"></div>
+        <div class="calm" aria-hidden="true"></div>
+        <div class="cap">The grail</div>
+        <figure class="grail"><img class="cov" src="covers/af15.jpg" alt="Cover of Amazing Fantasy #15, 1962" width="560" height="836"><span class="tb tb-grail lg tag"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grail"/></svg>Grail</span></figure>
+        <div class="inner">
+          <p class="narr">Tom has hunted an Amazing Fantasy #15 for six years.</p>
+          <h1 class="h1">Your edge<br>as a <em>collector.</em></h1>
+          <p class="lede"><b class="two">Hunt what you’re missing. Upgrade what you have.</b> Collector Advantage knows what you own, what you’re hunting and what you’ll pay, and checks every listing against all three. Here’s how it works, one collector at a time.</p>
+          <div class="ctas"><a class="btn btn-p" href="mailto:hello@collectoradvantage.com?subject=Early%20access" style="text-decoration:none">Join early access</a><a class="btn" href="./#extension" style="text-decoration:none">See the extension</a></div>
+        </div>
+      </div>
+      <div class="panel s2 frame">
+        <div class="cap">My Hunt · Tom’s list</div>
+        <div class="want grail-row rise" style="--i:0"><img class="cov" src="covers/af15.jpg" alt=""><div><b>Amazing Fantasy #15 <span class="tb tb-grail"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grail"/></svg>Grail</span></b><span class="htype missing">Not in your collection</span><small>CGC 1.5+ · budget $35,000</small></div><span class="finds new">1 find</span></div>
+        <div class="want rise" style="--i:1"><img class="cov" src="covers/spot5.jpg" alt=""><div><b>Marvel Spotlight #5 <span class="tb tb-key"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg>Key issue</span></b><span class="htype missing">Not in your collection</span><small>CGC 6.0+ · budget $1,800</small></div><span class="finds">2 finds</span></div>
+        <div class="want rise" style="--i:2"><img class="cov" src="covers/sw1.jpg" alt=""><div><b>Star Wars #1 (1977) <span class="tb tb-key"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg>Key issue</span></b><span class="htype missing">Not in your collection</span><small>Raw · budget $300</small></div><span class="finds">1 find</span></div>
+        <div class="want rise" style="--i:3"><img class="cov" src="covers/asm361.jpg" alt=""><div><b>Amazing Spider-Man #361 <span class="tb tb-key"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg>Key issue</span></b><span class="htype upgrade">Upgrade from your 9.4</span><small>CGC 9.8 · budget $350</small></div><span class="finds">No finds</span></div>
+        <div class="want rise" style="--i:4"><img class="cov" src="covers/bat428.jpg" alt=""><div><b>Batman #428 <span class="tb tb-key"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg>Key issue</span></b><span class="htype upgrade">Upgrade from your 9.2</span><small>CGC 9.6 · budget $180</small></div><span class="finds">1 find</span></div>
+      </div>
+      <div class="cut down s2 frame">
+        <div class="panel alert">
+          <div class="cap">Tuesday, 9:41 pm</div>
+          <span class="sfx" aria-hidden="true">BZZT!</span>
+          <div class="notif"><img class="cov" src="covers/af15.jpg" alt=""><div><div class="k">My Opportunities · new find</div><div class="t">Amazing Fantasy #15 CGC 2.0</div><div class="p">$33,500 · under value 9%</div></div></div>
+          <p style="font-size:13.5px;color:var(--muted)">A listing for a book Tom doesn’t own yet, in a grade Tom would take. Hunting what’s missing is what My Hunt does most.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section class="chap" id="c2" data-title="The check">
+    <div class="chead"><span class="cnum">Chapter 2</span><h2>The check</h2><p>The extension opens beside the listing. It confirms the book, prices it from real sales and checks it against Tom’s hunt and collection.</p></div>
+    <div class="grid">
+      <div class="panel s4 r2 frame">
+        <div class="cap">The extension, beside the listing</div>
+        <div class="balloon tail-l q">Six years. Is $33,500 actually fair?</div>
+        <div class="browser">
+          <div class="bbar"><i></i><i></i><i></i><span>marketplace.example/item/…</span></div>
+          <div class="bbody">
+            <div class="listing">
+              <div class="mslab"><span>CGC 2.0</span><img class="cov" src="covers/af15.jpg" alt="Listing photo: Amazing Fantasy #15 in a graded case"></div>
+              <div>
+                <div class="t">Amazing Fantasy #15 CGC 2.0 Cream to Off-white 1962</div>
+                <div class="pr">$33,500</div>
+                <div class="m"><span>+ $95.00 insured shipping</span><span>Buy it now · seller 100% positive</span></div>
+                <div class="ghostl" aria-hidden="true"><i style="width:90%"></i><i style="width:76%"></i><i style="width:84%"></i><i style="width:52%"></i></div>
+              </div>
+            </div>
+            <div class="side">
+              <div class="h rise" style="--i:0"><svg viewBox="0 0 310 230" aria-hidden="true"><use href="#mark"/></svg>Collector Advantage</div>
+              <div class="bk rise" style="--i:1">Amazing Fantasy #15<small>CGC 2.0 · Marvel · 1962</small></div>
+              <div class="chips rise" style="--i:2"><span class="pill good">✓ Exact book</span><span class="pill fair">On your hunt</span></div>
+              <div class="est rise" style="--i:3"><span>From matching sales</span><b>$36,800</b></div>
+              <div class="r rise" style="--i:4"><span>This listing, with shipping</span><b>$33,595</b></div>
+              <div class="chips rise" style="--i:5"><span class="pill good">Good deal</span></div>
+              <div class="r rise" style="--i:6"><span>9% under recent sales · within your $35,000</span></div>
+              <div class="acts rise" style="--i:7"><span>Add to collection</span><span>2 other copies</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel s2 frame lens-wrap">
+        <div class="cap">Close-up · the sales</div>
+        <div class="lens">
+          <table class="sales"><caption>5 matching sales · 90 days</caption><tbody>
+            <tr><td>Nov 10</td><td>CGC 2.0</td><td>$38,200</td></tr>
+            <tr><td>Oct 27</td><td>CGC 2.0</td><td>$36,800</td></tr>
+            <tr><td>Oct 03</td><td>CGC 2.0</td><td>$35,900</td></tr>
+            <tr><td>Sep 15</td><td>CGC 2.0</td><td>$34,400</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="panel s2 frame fit">
+        <div class="cap">Close-up · Tom’s side</div>
+        <div class="row"><b class="y">✓</b><span>On the hunt: 1.5 or better</span></div>
+        <div class="row"><b class="y">✓</b><span>Under the $35,000 budget</span></div>
+        <div class="row"><b class="n">–</b><span>Not a duplicate: Tom owns none</span></div>
+        <div class="row"><b class="y">✓</b><span>Book, grade and edition confirmed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3 -->
+  <section class="chap" id="c3" data-title="The match">
+    <div class="chead"><span class="cnum">Chapter 3</span><h2>The match</h2><p>That $36,800 isn’t a guess. Every sold listing gets read; only copies of Tom’s exact book, grade and edition count.</p></div>
+    <div class="grid">
+      <div class="panel s4 r2 matchp frame" id="matchp">
+        <canvas id="mcv" role="img" aria-label="Animated chart: sold listings titled Amazing Fantasy 15; five matching sales light up and set the estimate, the rest drop out with their reason"></canvas>
+        <div class="cap">Amazing Fantasy #15 · CGC 2.0 · last 90 days</div>
+        <div class="narr" id="narr">Five are. That’s the price.</div>
+        <div class="estbadge"><span id="estk">Matching sales · 5</span><b id="estv">$36,800</b></div>
+      </div>
+      <div class="s2 r2 rej" id="rej"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4 -->
+  <section class="chap" id="c4" data-title="The buy">
+    <div class="chead"><span class="cnum">Chapter 4</span><h2>The buy</h2><p>Tom buys it. The copy goes into My Collection with what it really cost, next to everything else Tom owns.</p></div>
+    <div class="grid">
+      <div class="cut up s2 frame">
+        <div class="panel verdictp">
+          <svg class="burst" viewBox="-100 -100 200 200" aria-hidden="true"><polygon class="burstpoly" fill="currentColor"/></svg>
+          <div class="cap">The verdict</div>
+          <div class="stamp"><b>Good deal</b><small>9% under 5 matching sales</small></div>
+          <span class="sfx" aria-hidden="true">KA-CHUNK!</span>
+        </div>
+      </div>
+      <div class="panel s4 frame shelfp">
+        <div class="cap">My Collection · Tom’s shelf</div>
+        <div class="shelf" id="shelf"></div>
+        <div class="totals"><div><span>Books</span><b>215</b></div><div><span>Paid all-in</span><b>$64,835</b></div><div><span>Value now</span><b>$75,220</b></div><div><span>Change</span><b class="up">+16%</b></div></div>
+      </div>
+      <div class="panel s3 frame basis">
+        <div class="cap">What this copy cost</div>
+        <div class="r"><span>Price</span><b>$33,500.00</b></div>
+        <div class="r"><span>Insured shipping</span><b>$95.00</b></div>
+        <div class="r tot"><span>Paid all-in</span><b>$33,595</b></div>
+        <div class="r"><span>Worth today, from 5 matching sales</span><b>$36,800</b></div>
+      </div>
+      <div class="panel s3 frame">
+        <div class="cap">Import your collection</div>
+        <p class="imp-lede">Already track your comics in a spreadsheet? Upload it as a CSV file and every row becomes a book in My Collection, with what you paid.</p>
+        <div class="imp">
+          <div class="file">
+            <div class="ftab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5v14.5H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2.5V7h4.5M9 12h6M9 15.5h6" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>my-comics.csv</div>
+            <table aria-label="Example rows from a collection spreadsheet"><thead><tr><th>Title</th><th>Issue</th><th>Grade</th><th>Paid</th></tr></thead><tbody>
+              <tr><td>Spawn</td><td>1</td><td>Raw</td><td>$12</td></tr>
+              <tr><td>Batman</td><td>428</td><td>9.2</td><td>$140</td></tr>
+              <tr><td>Wolverine</td><td>1</td><td>9.4</td><td>$95</td></tr>
+            </tbody></table>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="dest"><div class="dk">In My Collection</div><div class="got"><img class="cov" src="covers/spawn1.jpg" alt="Spawn #1 cover"><img class="cov" src="covers/bat428.jpg" alt="Batman #428 cover"><img class="cov" src="covers/wolv1.jpg" alt="Wolverine #1 cover"></div></div>
+        </div>
+        <div class="upl"><span class="btn btn-sm">⬆ Upload a CSV</span><span>Any spreadsheet works: save it as CSV first.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 5 -->
+  <section class="chap" id="c5" data-title="The upgrade">
+    <div class="chead"><span class="cnum">Chapter 5</span><h2>The upgrade</h2><p>My Hunt works a second way, too: upgrading books you already own. Three months later, it turns up a 9.8 of a book Tom owns in 9.4. The check sees Tom’s copy, works out what the upgrade really costs once the 9.4 is sold, and compares that with the upgrade budget Tom set.</p></div>
+    <div class="grid">
+      <div class="panel s2 r2 slabp frame" id="slabp">
+        <div class="cap">The 9.8</div>
+        <div>
+          <div class="scene"><div class="slab" id="slab">
+            <div class="s-back"></div>
+            <div class="s-well"><img src="covers/asm361.jpg" alt="Cover of The Amazing Spider-Man #361, 1992"></div>
+            <div class="s-label"><div class="t">Amazing Spider-Man #361<small>Marvel · 1992</small></div><div class="g"><b id="sg">9.8</b><small id="sgn">NM/M</small></div></div>
+            <div class="s-case"></div><div class="s-holo"></div>
+          </div></div>
+          <p class="under">Matching CGC 9.8 sales · median $340</p>
+        </div>
+        <span class="sfx" aria-hidden="true">CLACK!</span>
+      </div>
+      <div class="panel s4 frame">
+        <div class="cap">My Hunt · a new find</div>
+        <div class="hf">
+          <div class="want rise" style="--i:0"><img class="cov" src="covers/asm361.jpg" alt=""><div><b>Amazing Spider-Man #361 <span class="tb tb-key"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg>Key issue</span></b><span class="htype upgrade">Upgrade from your 9.4</span><small>CGC 9.8 · budget $350</small></div><span class="finds new">1 find</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="notif rise" style="--i:2"><img class="cov" src="covers/asm361.jpg" alt=""><div><div class="k">My Opportunities · new find</div><div class="t">Amazing Spider-Man #361 CGC 9.8</div><div class="p">$325 + $12 shipping · within your $350</div></div></div>
+        </div>
+      </div>
+      <div class="panel s4 frame">
+        <div class="cap">The check · In your collection</div>
+        <div class="upg">
+          <div class="upbanner rise" style="--i:0">You own this issue in 9.4. This would be an upgrade.</div>
+          <div class="urow rise" style="--i:1"><span>Asking price + shipping</span><b>$337.00<small>before tax</small></b></div>
+          <div class="urow rise" style="--i:2"><span>Matching CGC 9.8 sales</span><b>$310.00 – $365.00<small>median $340.00</small></b></div>
+          <div class="urule"></div>
+          <div class="urow rise" style="--i:3"><span>Your 9.4 if sold</span><b>$96.00<small>median $110.00, after est. 13% fees</small></b></div>
+          <div class="urow strong rise" style="--i:4"><span>Net upgrade cost</span><b>$241.00<small>typically $228.00 – $249.00</small></b></div>
+          <div class="urule"></div>
+          <div class="urow rise" style="--i:5"><span>Your upgrade budget</span><b>$250.00</b></div>
+          <div class="ufoot rise" style="--i:6"><span class="pill good">Within your upgrade budget</span><span>If you keep your 9.4, the upgrade costs the full $337.00.</span></div>
+          <p class="unote">Estimates from sold copies saved in this app. The selling fee and upgrade budget are Tom’s own account settings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINALE -->
+  <section class="chap" id="c6" data-title="Your turn">
+    <div class="grid">
+      <div class="panel s6 finale frame">
+        <div class="cap">Next issue</div>
+        <h2 class="h1">Your <em>turn.</em></h2>
+        <div class="signup"><a class="btn btn-p" href="mailto:hello@collectoradvantage.com?subject=Early%20access" style="text-decoration:none">Join early access</a><a class="btn" href="./#extension" style="text-decoration:none">See the extension</a></div>
+        <p class="formnote" id="formnote" aria-live="polite">Comics first. Cards to follow.</p>
+        <span class="tbc">To be continued…</span>
+      </div>
+    </div>
+    <p class="indicia"><b>Collector Advantage</b> Vol. 1, No. 1, November 2026. Independent, and not affiliated with or endorsed by eBay or any grading company. Values are estimates based on recent comparable sales. © 2026 Collector Advantage.</p>
+  </section>
+
+</main>
+<footer class="sitefoot">
+  <div class="sf-row"><span>© 2026 Pacific Storyworks LLC. Collector Advantage is a product of Pacific Storyworks LLC.</span>
+    <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:hello@collectoradvantage.com">Contact</a></nav></div>
+  <span class="sf-legal">Independent, and not affiliated with or endorsed by eBay or any grading company. eBay is a trademark of eBay Inc. Values are estimates from comparable sales, may be incomplete, and are not an appraisal or an offer to buy. Links to marketplaces may be affiliate links, and we may earn a commission if you buy through them.</span>
+</footer>
+<style>.sitefoot{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);display:grid;gap:10px;font:13px/1.5 var(--font-body);color:var(--muted)}.sf-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}.sitefoot nav{display:flex;gap:16px}.sitefoot a{color:var(--ink);text-decoration:none}.sitefoot a:hover{text-decoration:underline}.sf-legal{font-size:12px;max-width:90ch}</style>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="8.5" r="4.7" fill="currentColor"/><circle cx="6.6" cy="7.6" r="1.6" style="fill: var(--ko)"/><path d="m10.6 11.6 9.6 9.6M15.4 16.4l2.6-2.6M18 19l2.2-2.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-grail" viewBox="0 0 24 24"><path d="M5.5 3h13v3.5a6.5 6.5 0 0 1-13 0z" fill="currentColor"/><path d="M8.6 5.4v1.6" style="stroke: var(--ko)" stroke-width="1.4" stroke-linecap="round"/><path d="M12 13v4.5M7.5 21h9M9.5 18h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="mark" viewBox="0 0 310 230"><g transform="translate(6 5)"><path d="M43 27 L276 7 Q294 5 291 24 L269 177 Q267 190 253 191 L20 208 Q3 209 6 191 L29 44 Q31 29 43 27 Z" fill="none" stroke="var(--cobalt)" stroke-width="13" stroke-linejoin="round"/><path d="M177 47 H112 C70 47 48 63 40 99 C31 139 49 158 88 158 H147 L164 133 H91 C68 133 62 125 67 106 C72 83 84 72 110 72 H160 Z" fill="var(--ink)"/><path d="M108 186 L186 61 H216 L258 171 H229 L224 156 H158 L141 185 Z M173 132 H216 L201 89 Z" fill="var(--ink)" fill-rule="evenodd"/></g></symbol>
+</svg>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, root = document.documentElement;
+  if (!reduce && "IntersectionObserver" in window) root.classList.add("js");
+  const tok = {}; const readTok = () => { const cs = getComputedStyle(root); ["--ink","--muted","--line","--cobalt","--stamp","--gold"].forEach(k => tok[k] = cs.getPropertyValue(k).trim()); }; readTok();
+  const money = n => "$" + Math.round(n).toLocaleString("en-US");
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  const img = (f, alt = "") => `<img class="cov" src="covers/${f}.jpg" alt="${alt}" loading="lazy">`;
+
+  /* content built from data */
+  $$(".burstpoly").forEach(p => { const pts = []; for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2, r = i % 2 ? 58 : 96; pts.push((r * Math.cos(a)).toFixed(1) + "," + (r * Math.sin(a)).toFixed(1)); } p.setAttribute("points", pts.join(" ")); });
+  // Oldest to newest: two Golden Age, five Silver Age keys, one 90s key, one modern. Covers from Metron via the app's cover store.
+  const SHELF = [["archie23", "Archie Comics #23 (1946)"], ["wf39", "World's Finest Comics #39 (1949)"], ["sc22", "Showcase #22 (1959)"], ["tos39", "Tales of Suspense #39 (1963)"], ["av4", "The Avengers #4 (1964)"], ["ff48", "Fantastic Four #48 (1966)"], ["det359", "Detective Comics #359 (1967)"], ["ba12", "The Batman Adventures #12 (1993)"], ["absbat1", "Absolute Batman #1 (2024)"]];
+  $("#shelf").innerHTML = SHELF.map(([f, a]) => img(f, a + " cover")).join("") + `<span class="new">${img("af15", "Amazing Fantasy #15 cover, just added")}</span>`;
+  $("#rej").innerHTML = [["Facsimile", "The 2019 facsimile edition, not the 1962 book."], ["Reprint", "The 1992 Marvel Milestone Edition."], ["CGC 1.0", "The same book in another grade."], ["Restored", "A restored copy is graded and priced apart."]]
+    .map(([t, d]) => `<div class="panel frame"><div class="thumb">${img("af15")}<span class="st">${t}</span></div><p>${d}</p></div>`).join("");
+
+  /* theme */
+  const themeBtn = $("#theme");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
+  const syncTheme = () => { themeBtn.textContent = isDark() ? "Day" : "Night"; themeBtn.setAttribute("aria-label", isDark() ? "Switch to day" : "Switch to night"); };
+  themeBtn.addEventListener("click", () => { root.dataset.theme = isDark() ? "light" : "dark"; readTok(); syncTheme(); if (reduce || !vis.has(M.el)) drawM(7); });
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { readTok(); syncTheme(); });
+  syncTheme();
+
+  /* page turner */
+  const chaps = $$(".chap"), titled = chaps.slice(0, 5);
+  $("#dots").innerHTML = titled.map(() => "<i></i>").join("");
+  let cur = 0;
+  function setCur(i) {
+    cur = i; const n = Math.min(i, 4);
+    $("#cn").textContent = n + 1; $("#ct").textContent = i >= 5 ? "Your turn" : titled[n].dataset.title;
+    $$("#dots i").forEach((d, k) => d.classList.toggle("on", k <= n));
+    $("#prev").disabled = i === 0; $("#next").disabled = i >= chaps.length - 1;
+  }
+  const go = i => { i = Math.max(0, Math.min(chaps.length - 1, i)); chaps[i].scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
+  $("#prev").addEventListener("click", () => go(cur - 1));
+  $("#next").addEventListener("click", () => go(cur + 1));
+  addEventListener("keydown", e => { if (e.target.closest && e.target.closest("input, textarea, button")) return; if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); });
+  const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = chaps.indexOf(e.target); setCur(i); e.target.classList.add("seen"); chaps.slice(0, i).forEach(c => { c.classList.add("seen"); $$(".frame", c).forEach(f => f.classList.add("in")); }); } }), { rootMargin: "-40% 0px -55% 0px" });
+  chaps.forEach(c => cio.observe(c));
+  setCur(0); chaps[0].classList.add("seen");
+
+  /* reading: frames print in reading order as they come into view, and play their animation */
+  const frames = $$(".frame"), order = new Map(frames.map((f, i) => [f, i]));
+  const vis = new Set(); let queue = [], timer = 0;
+  function flush() {
+    if (!queue.length) { timer = 0; return; }
+    const f = queue.shift(); f.classList.add("in");
+    f.classList.remove("play"); void f.offsetWidth; f.classList.add("play");
+    timer = setTimeout(flush, 260);
+  }
+  if (root.classList.contains("js")) {
+    const io = new IntersectionObserver(es => {
+      const fresh = es.filter(e => e.isIntersecting && !e.target.classList.contains("in") && !queue.includes(e.target)).map(e => e.target);
+      if (!fresh.length) return;
+      queue = queue.concat(fresh).sort((a, b) => order.get(a) - order.get(b));
+      if (!timer) flush();
+    }, { threshold: .3 });
+    frames.forEach(f => io.observe(f));
+  } else frames.forEach(f => f.classList.add("in"));
+  // the canvases and the slab animate only while on screen
+  const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)), { threshold: 0 });
+  [$("#splash"), $("#matchp"), $("#slabp")].forEach(el => vio.observe(el));
+
+  /* chapter 1: halftone behind the splash */
+  const H = { el: $("#splash"), cv: $("#ht"), px: 0, py: 0, hover: false };
+  H.ctx = H.cv.getContext("2d");
+  H.el.addEventListener("pointermove", e => { const r = H.el.getBoundingClientRect(); H.px = e.clientX - r.left; H.py = e.clientY - r.top; H.hover = true; });
+  H.el.addEventListener("pointerleave", () => H.hover = false);
+  function drawH(now) {
+    const { ctx } = H, W = H.W, Ht = H.H; if (!W) return;
+    if (!H.hover) { const t = now / 1000; H.px = W * (.45 + .25 * Math.sin(t * .5)); H.py = Ht * (.6 + .2 * Math.sin(t * .8 + 1)); }
+    ctx.clearRect(0, 0, W, Ht); ctx.fillStyle = tok["--cobalt"];
+    const step = 11, sig = 2 * 150 * 150;
+    for (let y = step / 2, row = 0; y < Ht; y += step, row++) for (let x = (row % 2 ? step / 2 : 0); x < W + step; x += step) {
+      const dx = x - H.px, dy = y - H.py, g = Math.exp(-(dx * dx + dy * dy) / sig);
+      ctx.globalAlpha = .14 + .5 * g; ctx.beginPath(); ctx.arc(x, y, .6 + 4.6 * g + 1.1 * (1 - x / W), 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* chapter 3: the match (from direction A) */
+  const M = { el: $("#matchp"), cv: $("#mcv"), t0: 0, dots: [] };
+  M.ctx = M.cv.getContext("2d");
+  const BOOK = { n: 5, range: [34400, 39600], median: 36800, ask: 33595,
+    noise: [["Facsimile", 9, 3], ["Reprint", 22, 2], ["CGC 1.0", 26000, 2], ["CGC 1.5", 31000, 1], ["CGC 3.0", 58000, 2], ["CGC 4.0", 82000, 1], ["Restored", 14500, 2], ["Signed", 64000, 1], ["Raw", 9000, 2], ["Coverless", 3200, 1], ["CGC 2.5", 45000, 1]] };
+  { const r = rng(7); for (let i = 0; i < BOOK.n; i++) M.dots.push({ p: BOOK.range[0] + (BOOK.range[1] - BOOK.range[0]) * r(), d: 3 + r() * 84, m: true });
+    BOOK.noise.forEach(([t, p, k]) => { for (let j = 0; j < k; j++) M.dots.push({ p: p * (.82 + .36 * r()), d: 2 + r() * 86, m: false, tag: t }); });
+    M.dots.forEach(d => { d.sx = r(); d.sy = r(); }); }
+  const total = M.dots.length;
+  const NARR = [[0, `${total} sold listings say “Amazing Fantasy 15.”`], [1.6, "Most of them aren’t Tom’s book."], [4.8, "Five are. That’s the price."]];
+  let lastNarr = "", lastK = "", lastV = "";
+  function drawM(s) {
+    const { ctx } = M, W = M.W, Ht = M.H; if (!W) return;
+    const L = 60, R = W - 24, T = W < 600 ? 112 : 54, B = Ht - (W < 600 ? 110 : 96), w = R - L, h = B - T;
+    const lo = Math.log(5), hi = Math.log(160000), yOf = p => T + h * (1 - (Math.log(p) - lo) / (hi - lo)), xOf = d => L + w * (1 - d / 90);
+    ctx.clearRect(0, 0, W, Ht);
+    const fade = s > 10.2 ? 1 - ease((s - 10.2) / .8) : 1;
+    ctx.font = "500 11px 'IBM Plex Mono', monospace"; ctx.textBaseline = "middle";
+    [10, 100, 1000, 10000, 100000].forEach(p => { const y = yOf(p); ctx.globalAlpha = 1; ctx.strokeStyle = tok["--line"]; ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = tok["--muted"]; ctx.textAlign = "right"; ctx.fillText(money(p), L - 10, y); });
+    const scanP = (s - 1.4) / 3.2, scanX = L + w * Math.min(1, Math.max(0, scanP));
+    if (scanP > 0 && scanP < 1.05) { ctx.globalAlpha = .9 * fade; ctx.fillStyle = tok["--stamp"]; ctx.fillRect(scanX - 1.5, T, 3, h); }
+    let match = 0;
+    M.dots.forEach(d => {
+      const tx = xOf(d.d), ty = yOf(d.p), e = ease((s - d.sx * .5) / 1);
+      let x = d.sx * W + (tx - d.sx * W) * e, y = d.sy * Ht + (ty - d.sy * Ht) * e;
+      const seen = scanP > 0 && tx <= scanX, age = seen ? (s - 1.4) - ((tx - L) / w) * 3.2 : -1;
+      let col = tok["--muted"], a = .6 * e, r = 3.6;
+      if (age >= 0) {
+        if (d.m) { match++; col = tok["--cobalt"]; a = 1; r = 5.5; if (age < .7) { ctx.globalAlpha = (1 - age / .7) * fade; ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 5 + age * 20, 0, 7); ctx.stroke(); } }
+        else { const k = Math.min(1, age / .9); col = k < .6 ? tok["--stamp"] : tok["--muted"]; a = 1 - .8 * k; y += Math.min(16, age * 26); r = 3.2;
+          if (age < 1.6) { ctx.globalAlpha = Math.min(1, (1.6 - age) * 1.6) * fade; ctx.fillStyle = tok["--stamp"]; ctx.font = "600 11px 'IBM Plex Mono', monospace"; ctx.textAlign = "left"; ctx.fillText(d.tag, x + 8, y - 7); } }
+      }
+      ctx.globalAlpha = a * fade; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+      if (d.m && age >= 0) { ctx.strokeStyle = tok["--ink"]; ctx.lineWidth = 1.5; ctx.stroke(); }
+    });
+    const mE = ease((s - 4.8) / .8);
+    if (mE > 0) { const my = yOf(BOOK.median); ctx.globalAlpha = mE * fade; ctx.strokeStyle = tok["--cobalt"]; ctx.lineWidth = 2; ctx.setLineDash([7, 5]); ctx.beginPath(); ctx.moveTo(L, my); ctx.lineTo(L + w * mE, my); ctx.stroke(); ctx.setLineDash([]);
+      const ay = yOf(BOOK.ask); ctx.fillStyle = tok["--gold"]; ctx.save(); ctx.translate(R, ay); ctx.rotate(Math.PI / 4); ctx.fillRect(-6, -6, 12, 12); ctx.restore();
+      ctx.font = "600 11px 'IBM Plex Mono', monospace"; ctx.textAlign = "right"; ctx.fillText("Tom’s listing " + money(BOOK.ask), R - 12, ay + 18); }
+    ctx.globalAlpha = 1;
+    const narr = NARR.filter(n => s >= n[0]).pop()[1];
+    if (narr !== lastNarr) { lastNarr = narr; $("#narr").textContent = narr; }
+    const k = `Matching sales · ${match}`, v = mE > 0 ? money(BOOK.median * (.6 + .4 * mE)) : "—";
+    if (k !== lastK) { lastK = k; $("#estk").textContent = k; }
+    if (v !== lastV) { lastV = v; $("#estv").textContent = v; }
+  }
+
+  /* chapter 5: the slab (from direction C) tilts under the pointer */
+  const S = { el: $("#slabp"), slab: $("#slab"), hover: false, rx: 0, ry: 0 };
+  S.el.addEventListener("pointermove", e => { const r = S.el.getBoundingClientRect(); S.ry = ((e.clientX - r.left) / r.width - .5) * 40; S.rx = -((e.clientY - r.top) / r.height - .5) * 28; S.hover = true; });
+  S.el.addEventListener("pointerleave", () => S.hover = false);
+
+  /* finale: mock form */
+  $("#signup") && $("#signup").addEventListener("submit", e => { e.preventDefault(); const v = $("#email").value.trim(); $("#formnote").textContent = /.+@.+\..+/.test(v) ? "In the real page this joins the early access list. Nothing is sent from this mock." : "Enter an email address, like you@example.com."; });
+
+  /* sizing + loop */
+  function size() {
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    [[H, H.el], [M, M.el]].forEach(([o, el]) => { o.W = el.clientWidth; o.H = el.clientHeight; o.cv.width = o.W * dpr; o.cv.height = o.H * dpr; o.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); });
+    drawH(0); if (reduce || !vis.has(M.el)) drawM(7);
+  }
+  addEventListener("resize", size); size();
+  if (document.fonts) document.fonts.ready.then(size);
+  if (reduce) return;
+  let mWasVis = false;
+  function loop(now) {
+    if (vis.has(H.el)) drawH(now);
+    const mv = vis.has(M.el) && M.el.classList.contains("in");
+    if (mv && !mWasVis) M.t0 = now;
+    mWasVis = mv;
+    if (mv) { let s = (now - M.t0) / 1000; if (s > 11) { M.t0 = now; s = 0; } drawM(s); }
+    if (vis.has(S.el)) { let rx = S.rx, ry = S.ry; if (!S.hover) { const t = now / 1000; rx = Math.sin(t * .7) * 5; ry = -12 + Math.sin(t * .45) * 12; } const st = S.slab.style; st.setProperty("--rx", rx.toFixed(2) + "deg"); st.setProperty("--ry", ry.toFixed(2) + "deg"); st.setProperty("--hx", (ry * 2.2).toFixed(1)); st.setProperty("--hy", (rx * 2.2).toFixed(1)); }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
