@@ -6,35 +6,92 @@
   <title>Privacy Policy · Collector Advantage</title>
   <meta name="description" content="How Collector Advantage handles your account, collection and browsing data.">
   <link rel="canonical" href="https://collectoradvantage.com/privacy.html">
-  <link rel="icon" href="brand/icons/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="brand/icons/icon-180.png">
-  <link rel="stylesheet" href="brand/brand-tokens.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="legal.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-icon.png">
+  <style>/* Collector Advantage — original direction, v2 */
+:root {
+  --ca-cobalt: #304F9D;
+  --ca-ivory: #F5F2EA;
+  --ca-charcoal: #17202E;
+  --ca-white: #FFFFFF;
+  --ca-font-display: "Anton", "Arial Narrow", sans-serif;
+  --ca-font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@font-face {
+  font-family: "Anton";
+  src: url("/landing/ext/fonts/Anton-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face{font-family:"IBM Plex Sans";font-weight:400;src:url("/landing/ext/fonts/IBMPlexSans-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"IBM Plex Sans";font-weight:500 700;src:url("/landing/ext/fonts/IBMPlexSans-SemiBold.ttf") format("truetype");font-display:swap}
+/* Plain pages for the privacy policy and terms. Same palette and type as the home page. */
+:root {
+  --bg: var(--ca-ivory);
+  --surface: var(--ca-white);
+  --ink: var(--ca-charcoal);
+  --muted: #5b6372;
+  --line: #e2ddd2;
+  --accent: var(--ca-cobalt);
+  --font-display: var(--ca-font-display);
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10141b; --surface: #171d27; --ink: #e7ebf2; --muted: #9aa4b6; --line: #2a3342; --accent: #8fa9e8;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 760px; margin: 0 auto; }
+header.top { padding-block: 22px; }
+header.top img { display: block; height: auto; max-width: 100%; }
+h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6vw, 3rem); }
+h2 { font-size: 1.5rem; margin-top: 2.2rem; }
+p, ul { margin: .8rem 0 0; }
+ul { padding-left: 1.2rem; }
+li { margin-top: .35rem; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.meta { color: var(--muted); margin-top: .6rem; }
+main { padding-bottom: 40px; }
+footer { padding-block: 24px 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+footer a { color: var(--muted); }
+</style>
 </head>
 <body>
   <div class="wrap">
     <header class="top">
       <a href="/" aria-label="Collector Advantage home">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="brand/logos/ca-logo-horizontal-white.svg">
-          <img src="brand/logos/ca-logo-horizontal-primary.svg" alt="Collector Advantage" width="260" height="35">
+          <source media="(prefers-color-scheme: dark)" srcset="/brand/logos/ca-logo-horizontal-white.svg">
+          <img src="/brand/logos/ca-logo-horizontal-primary.svg" alt="Collector Advantage" width="260" height="35">
         </picture>
       </a>
     </header>
     <main>
       <h1>Privacy Policy</h1>
-      <p class="meta">Effective December 3, 2026. Collector Advantage is in development, and this policy will be updated before it opens to the public.</p>
+      <p class="meta">Effective December 9, 2026. Collector Advantage is in a closed beta, open by invitation.</p>
 
       <p>Collector Advantage is operated by Pacific Storyworks LLC ("we", "us"). This policy explains what we collect when you use our website, web app and browser extension, why, and what you can do about it. Questions: <a href="mailto:hello@collectoradvantage.com">hello@collectoradvantage.com</a>.</p>
 
       <h2>What we collect</h2>
       <ul>
-        <li><b>Account details.</b> Your email address and, if you sign in with Google, your name as Google provides it. We do not receive your Google password.</li>
-        <li><b>What you enter.</b> Books you own and want, grades, prices you paid, budgets, alert preferences and similar settings.</li>
+        <li><b>Account details.</b> Your email address and, if you sign in with Google, your name and the address of your Google profile photo as Google provides them (only you see that photo in our app). We do not receive your Google password.</li>
+        <li><b>Waiting list and invitations.</b> If you join the waiting list on our home page: your email address and when you asked, confirmed and were invited. It is kept apart from accounts, and joining does not create one. If we invite you to the beta, we also keep when the invitation was sent and when you accepted it.</li>
+        <li><b>What you enter.</b> Books you own and want, grades, prices you paid, budgets, alert preferences and similar settings, photos you add of your copies (only you see them, unless you suggest one as a book's cover: our team reviews it, an approved photo becomes that edition's cover for everyone, and a declined one is deleted), and a picture you upload for your account (we keep only a 256 × 256 copy, and only you see it).</li>
         <li><b>Listing details from the extension.</b> When you open a marketplace listing with the extension installed, it reads the listing details shown on that page (title, price, shipping, item number, photo and sale date) and sends them to your account. It does not read other websites, your messages, your payment details or your browsing history.</li>
+        <li><b>Goals and questions for our AI features.</b> A goal you describe in My Missions, and a question you ask Collector Advantage AI, with the earlier messages of that conversation. We don't keep their words. We keep what each one cost and whether it was answered, and, if an answer's figures couldn't be checked, those figures. If you mark an answer as wrong, that question and answer are kept with your Feedback so we can fix it.</li>
         <li><b>Connection keys.</b> A key that connects the extension to your account. We store only an irreversible hash of it, and you can disconnect the extension at any time.</li>
         <li><b>Technical data.</b> A sign-in cookie that keeps you signed in, and standard server logs (such as IP address and request time) used to keep the service running and secure.</li>
       </ul>
@@ -43,12 +100,13 @@
       <h2>How we use it</h2>
       <ul>
         <li>To run the service: show your collection and hunt, assess listings against your budget, and send alerts you ask for.</li>
+        <li>To run the waiting list: confirm your request, and email you when an invitation is available.</li>
         <li>To sign you in and keep your account secure.</li>
         <li>To maintain and improve the service, including fixing errors in how listings are read.</li>
       </ul>
 
       <h2>Who we share it with</h2>
-      <p>Only the providers we need to run the service, under their own terms: an email delivery service for sign-in codes and alerts, Google if you choose Google sign-in, a hosting provider once the service is online, and optional notification services you turn on (such as a phone notification topic). We may also share information if the law requires it. We do not share your collection, hunt or budgets with other users.</p>
+      <p>Only the providers we need to run the service, under their own terms: an email delivery service for sign-in codes, alerts and waiting-list emails, Google if you choose Google sign-in, Anthropic, whose AI reads the goals and questions you send to our AI features (with the details of your books an answer needs) to answer them, our hosting provider, a cloud storage service that keeps our backups, and optional notification services you turn on (such as a phone notification topic). We may also share information if the law requires it. We do not share your collection, hunt or budgets with other users unless you choose to: a share link or trade sheet you make shows the books and details you pick to anyone who has the link, and you can stop sharing at any time.</p>
       <p>The service shows information from marketplaces and other third-party sources. That is information about listings and sales, not about you.</p>
 
       <h2>Marketplace names</h2>
@@ -58,11 +116,12 @@
       <p>Links to marketplaces may be affiliate links. If you buy through one, we may earn a commission at no extra cost to you. When we show such links in the product we say so beside them.</p>
 
       <h2>How long we keep it</h2>
-      <p>We keep your account data while your account is open. You can delete your account from the account page, which removes your collection, hunt, alerts, settings and connection keys. Backups, if any, are overwritten on a regular schedule.</p>
+      <p>We keep your account data while your account is open. You can delete your account from the account page, which removes your collection, hunt, alerts, settings and connection keys. A waiting-list request stays until you remove it with the link in our email, or ask us to. Backups are kept for up to about three months, then deleted on a rolling schedule, so deleted data leaves them within that time.</p>
 
       <h2>Your choices</h2>
       <ul>
         <li>Delete your account and data from the account page, or email us and we will do it.</li>
+        <li>Leave the waiting list with the link in our email, or email us.</li>
         <li>Ask for a copy of the personal data we hold about you.</li>
         <li>Remove the extension, or disconnect it from your account page.</li>
         <li>Turn off alerts in your settings.</li>
